@@ -292,8 +292,9 @@ include_directories(
 	${CMAKE_CURRENT_SOURCE_DIR}/UniversalDetector
 )
 
+# 64-bit slices only: the Apple event calls it makes (Finder comments) exist in no 32-bit slice
+set(DARLING_LIB_64BIT_ONLY TRUE)
 add_framework(XADMaster
-	FAT
 	CURRENT_VERSION
 	PRIVATE
 	VERSION "A"
@@ -313,6 +314,7 @@ add_framework(XADMaster
 		iconv
 		cxx
 )
+unset(DARLING_LIB_64BIT_ONLY)
 
 set(xadmaster_headers_dir ${CMAKE_CURRENT_SOURCE_DIR}/XADMaster)
 
