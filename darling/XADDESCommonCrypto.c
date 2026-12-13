@@ -15,7 +15,7 @@
 // The DES_set_key/DES_encrypt interface of Crypto/des.h (used by the PackIt parser), on top of the
 // public CommonCrypto DES. Crypto/des.c, a third-party DES without a licence statement, is not built.
 
-#include "des.h"
+#include "Crypto/des.h"
 
 #include <CommonCrypto/CommonCryptor.h>
 #include <string.h>
