@@ -242,7 +242,6 @@ set(xadmaster_c_sources
 	XADMaster/wavpack/unpack_utils.c
 	# Darling-side files, see DARLING-NOTES.md
 	darling/XADDESCommonCrypto.c
-	darling/StuffItXEnglishDictionaryAbsent.c
 )
 
 # UniversalDetector (character set detection for file names), linked into the framework as
@@ -281,6 +280,8 @@ set(universaldetector_sources
 
 set_source_files_properties(${xadmaster_objc_sources} PROPERTIES COMPILE_FLAGS "-std=gnu11 -fno-objc-arc")
 set_source_files_properties(${xadmaster_c_sources} PROPERTIES COMPILE_FLAGS "-std=gnu11")
+# The English method's dictionary table is not built, see DARLING-NOTES.md
+set_source_files_properties(XADMaster/XADStuffItXEnglishHandle.m PROPERTIES COMPILE_DEFINITIONS XAD_NO_ENGLISH_DICTIONARY)
 set_source_files_properties(UniversalDetector/UniversalDetector.m PROPERTIES COMPILE_FLAGS "-fno-objc-arc")
 
 include_directories(

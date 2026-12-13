@@ -28,12 +28,18 @@
 #define UncompressedSize 881863
 #define CompressedSize 325602
 
+#ifndef XAD_NO_ENGLISH_DICTIONARY
 extern uint8_t StuffItXEnglishDictionary[];
+#endif
 
 @implementation XADStuffItXEnglishHandle
 
 -(id)initWithHandle:(CSHandle *)handle length:(off_t)length
 {
+#ifdef XAD_NO_ENGLISH_DICTIONARY
+	// Builds without the dictionary table (see Darling's DARLING-NOTES.md) do not support this method.
+	[XADException raiseNotSupportedException];
+#endif
 	return [super initWithInputBufferForHandle:handle length:length];
 }
 
@@ -42,7 +48,12 @@ extern uint8_t StuffItXEnglishDictionary[];
 	static const uint8_t **pointers=NULL;
 	if(!pointers)
 	{
+#ifdef XAD_NO_ENGLISH_DICTIONARY
+		[XADException raiseNotSupportedException];
+		CSHandle *mem=nil;
+#else
 		CSHandle *mem=[CSMemoryHandle memoryHandleForReadingBuffer:StuffItXEnglishDictionary length:CompressedSize];
+#endif
 		CSHandle *ppmd=[[[XADPPMdVariantIHandle alloc] initWithHandle:mem
 		length:UncompressedSize maxOrder:16 subAllocSize:16*1024*1024 modelRestorationMethod:0] autorelease];
 

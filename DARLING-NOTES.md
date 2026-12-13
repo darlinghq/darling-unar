@@ -25,7 +25,7 @@ All of them are compatible with the GPL 3 of Darling.
 * `XADMaster/Crypto/des.c`: third-party DES code with no licence statement. `darling/XADDESCommonCrypto.c`
   provides the same `DES_set_key`/`DES_encrypt` interface on CommonCrypto's DES.
 * `XADMaster/StuffItXEnglishDictionary.c`: a data table with no licence statement of its own.
-  `darling/StuffItXEnglishDictionaryAbsent.c` stands in for it; StuffIt X entries compressed with the
-  "English" method report an error, all others work.
+  `XADStuffItXEnglishHandle.m` is compiled with `XAD_NO_ENGLISH_DICTIONARY` (a small guard added to that
+  file), so StuffIt X entries compressed with the "English" method report "not supported"; all others work.
 * Not built because Darling is not the target: the Windows, iOS, GNUstep and ICU/iconv platform files,
   the Xcode tests and the Makefile builds.
