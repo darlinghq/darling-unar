@@ -309,6 +309,7 @@ add_framework(XADMaster
 		objc
 		Foundation
 		CoreFoundation
+		CoreServices
 		z
 		bz2
 		iconv
