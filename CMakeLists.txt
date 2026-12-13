@@ -311,7 +311,7 @@ add_framework(XADMaster
 		z
 		bz2
 		iconv
-		c++
+		cxx
 )
 
 set(xadmaster_headers_dir ${CMAKE_CURRENT_SOURCE_DIR}/XADMaster)
